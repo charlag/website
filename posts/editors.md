@@ -2,7 +2,7 @@
 title: Editors
 layout: post.liquid
 is_draft: false
-published_date: "2019-03-7 22:17:26 +0100"
+published_date: 2019-03-07 22:17:26 +0100
 ---
 
 I think I talk about text editors suprisingly a lot. I'm not one of those people

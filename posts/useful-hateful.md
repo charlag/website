@@ -2,7 +2,7 @@
 title: /s/useful/hateful 
 layout: post.liquid
 is_draft: true
-published_date: "2019-06-1 22:25:00 +0200"
+published_date: 2019-06-01 22:25:00 +0200
 ---
 
 **UPDATE**: Mastalab developer changed his opinion and I did not judge his
