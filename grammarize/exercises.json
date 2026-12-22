@@ -13,5 +13,13 @@
 	    {"value": "en", "explanation": "Balkon (m) + Akkusativ (object)"},
 	    {"value": "en", "explanation": "Balkon (m) + Akkusativ (object)"}
 	]
+    },
+    {
+	"text": "Ein____ alt____ Hund hat sich mit mein____ Katze angefreundet",
+	"answers": [
+	    {"value": "", "explanation": "Hund (m) + Nominativ (subject)"},
+	    {"value": "er", "explanation": "Hund (m) + Nominativ (subject)"},
+	    {"value": "er", "explanation": "Katze (f) + Dativ (mit)"}
+	]
     }
 ]
