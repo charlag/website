@@ -23,7 +23,8 @@
   </div>
 
   <script type="module">
-    const exercises = await fetch("exercises.json").then(answer => answer.json());
+    const exercises = await fetch(new URL("exercises.json", window.location.href + "/"))
+	  .then(answer => answer.json());
     
     const checkBtn = document.getElementById("check-btn");
     const nextBtn = document.getElementById("next-btn");
