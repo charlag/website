@@ -1,0 +1,17 @@
+[
+    {
+	"text": "Die hungrig____ Kinder essen eine lecker____ Suppe",
+	"answers": [
+	    {"value": "en", "explanation": "Kinder (pl) + Nominativ (subject)"},
+	    {"value": "e", "explanation": "Suppe (f) + Akkusative (object)"}
+	]
+    },
+    {
+	"text": "Meine alt____ Wohnung hatte ein____ klein____ Balkon.",
+	"answers": [
+	    {"value": "e", "explanation": "Wohnung (f) + Nominativ (subject)"},
+	    {"value": "en", "explanation": "Balkon (m) + Akkusativ (object)"},
+	    {"value": "en", "explanation": "Balkon (m) + Akkusativ (object)"}
+	]
+    }
+]

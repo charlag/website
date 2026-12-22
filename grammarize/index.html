@@ -1,0 +1,96 @@
+<!doctype html>
+<head>
+  <title>grammarize</title>
+  <style>
+    .popover {
+	margin: 0;
+	position-anchor: auto;
+	top: calc(anchor(bottom) + 10px);
+	justify-self: anchor-center;
+    }
+    </style>
+</head>
+<body>
+  <h2>Adjektivdeklination</h2>
+
+  <p id="exercise">
+    Loading
+  </p>
+  <button id="check-btn">Check</button>
+  <button id="next-btn" disabled>Next</button>
+
+  <div id="dialog" class="popover" popover>
+  </div>
+
+  <script type="module">
+    const exercises = await fetch("exercises.json").then(answer => answer.json());
+    
+    const checkBtn = document.getElementById("check-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const exerciseElem = document.getElementById("exercise");
+    const dialog = document.getElementById("dialog");
+
+
+    let exercise;
+    
+    function nextExercise() {
+	nextBtn.disabled = true;
+	exercise = exercises.shift();
+
+	if (exercise == null) {
+	    exerciseElem.innerText = "All done, yay!";
+	    checkBtn.disabled = true;
+	    return;
+	}
+	let exerciseHtml = exercise.text;
+	let holeIndex = 0;
+	while (exerciseHtml.indexOf("____") !== -1) {
+	    exerciseHtml = exerciseHtml.replace(
+		"____",
+		`<input style="width: calc(4ch + 20px);"><button data-hole-id=${holeIndex}>?</button>`
+	    );
+	    holeIndex++;
+	}
+	;
+	// FIXME not super sercure, use sanitizer API;
+	exerciseElem.innerHTML = exerciseHtml;
+    }
+    
+    checkBtn.addEventListener("click", () => {
+	const inputs = Array.from(exerciseElem.querySelectorAll("input"));
+	let hasErrors = false;
+	for (const [index, input] of inputs.entries()) {
+	    const answer = exercise.answers[index];
+	    if (answer == null) {
+		throw new Error("mismatching data for index " + index);
+	    }
+	    const correct = answer.value === input.value.trim();
+	    hasErrors = hasErrors | !correct;
+	    input.style.color = correct ? "green" : "red";
+	}
+	nextBtn.disabled = hasErrors;
+    });
+
+    nextBtn.addEventListener("click", () => {
+	nextExercise();
+    });
+
+    exerciseElem.addEventListener("click", (e) => {
+	if (e.target.tagName === "BUTTON") {
+	    const holeIdString = e.target.getAttribute("data-hole-id");
+	    const holeId = parseInt(holeIdString);
+	    if (isNaN(holeId)) {
+		return;
+	    }
+	    const answer = exercise.answers[holeId];
+	    if (answer == null) {
+		return;
+	    }
+	    dialog.innerText = answer.explanation;
+	    dialog.showPopover({source: e.target});
+	}
+    });
+    
+    nextExercise();
+  </script>
+</body>
